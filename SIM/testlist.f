@@ -1,0 +1,5 @@
+reg_test
+ral_bit_bash_test
+ral_rst_test
+phy_col_test
+sanity_test

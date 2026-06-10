@@ -1,0 +1,31 @@
+class tx_max_len_seq extends uvm_sequence#(eth_wb_seq_item);
+  eth_wb_seq_item req;
+  eth_reg_block reg_model;
+  uvm_status_e   status;
+  uvm_reg_data_t read_data;
+  `uvm_object_utils(tx_max_len_seq)
+  
+  function new (string name = "tx_max_len_seq");
+    super.new(name);
+  endfunction
+
+  task body();
+    eth_wb_seq_item abc;
+    `uvm_info(get_type_name(), "Reg seq: Inside Body", UVM_LOW);
+
+    if(!uvm_config_db#(eth_reg_block) :: get(uvm_root::get(), "", "reg_model", reg_model))
+      `uvm_fatal(get_type_name(), "reg_model is not set at top level");
+    
+
+
+    reg_model.moder.write(status,32'h3);
+
+    reg_model.tx_bd_num.read(status,read_data);
+    $display("read data : %0h",read_data);
+    reg_model.tx_bd[0].write(status,64'hABCD_EDFD_05DC_8000);
+
+    $display("read data : %0h",read_data);
+    
+  endtask
+endclass
+
